@@ -101,7 +101,7 @@ e2e/                  # Playwright demo flow
 
 ## Prasyarat
 
-- Node.js 20 atau lebih baru
+- Node.js 22.12 atau lebih baru
 - npm 10 atau lebih baru
 - Backend Tracklume API aktif dan dapat diakses
 - Docker Engine dan Docker Compose v2 untuk menjalankan image/stack
@@ -265,6 +265,12 @@ Permission pada UI hanya untuk pengalaman pengguna. Backend tetap melakukan
 enforcement authorization dan dapat mengembalikan `403 Forbidden`.
 
 ## Testing dan quality checks
+
+Gunakan `npm ci` agar versi dependensi mengikuti `package-lock.json`, lalu
+jalankan `npm audit` untuk memeriksa advisory terbaru. Override `postcss` di
+`package.json` menyelaraskan versi transitif milik Next.js dengan versi yang
+sudah ditambal. Pertahankan override ini sampai Next.js menggunakan versi
+PostCSS yang aman secara langsung.
 
 Jalankan check utama dengan perintah berikut:
 

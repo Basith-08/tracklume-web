@@ -36,9 +36,10 @@ function stripToken(body: unknown) {
 
 async function forward(
   request: NextRequest,
-  { params }: { params: { path: string[] } },
+  { params }: { params: Promise<{ path: string[] }> },
 ) {
-  const suffix = params.path.join("/");
+  const { path } = await params;
+  const suffix = path.join("/");
   if (suffix === "auth/logout" && request.method === "POST") {
     const response = NextResponse.json({ data: null });
     response.cookies.delete(cookieName);

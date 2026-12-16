@@ -1,7 +1,7 @@
 # Tracklume frontend image. Build and runtime settings are supplied by build.env.
 
-ARG BUILD_IMAGE=node:20.11-slim
-ARG RUNTIME_IMAGE=node:20.11-slim
+ARG BUILD_IMAGE=node:22-slim
+ARG RUNTIME_IMAGE=node:22-slim
 
 FROM ${BUILD_IMAGE} AS build
 WORKDIR /app
